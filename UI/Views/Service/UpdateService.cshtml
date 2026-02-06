@@ -1,0 +1,25 @@
+﻿@model UpdateServiceDto
+
+@{
+    ViewData["Title"] = "UpdateService";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <input asp-for="ServiceId" type="hidden" />
+    <label>Hizmet Iconu</label>
+    <input type="text" asp-for="ServiceIcon" class="form-control" value="" />
+    <span asp-validation-for="ServiceIcon" class="text-danger"></span>
+    <br />
+    <label>Hizmet Başlığı</label>
+    <input type="text" asp-for="ServiceTitle" class="form-control" value="" />
+    <span asp-validation-for="ServiceTitle" class="text-danger"></span>
+    <br />
+    <label>Hizmet Açıklaması</label>
+    <input type="text" asp-for="ServiceDescription" class="form-control" value="" />
+    <span asp-validation-for="ServiceDescription" class="text-danger"></span>
+    <br />
+    <button class="btn btn-success">Hizmet Güncelle</button>
+</form>
+
+

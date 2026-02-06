@@ -1,0 +1,32 @@
+﻿@model CreateRoomDto
+
+@{
+    ViewData["Title"] = "AddRoom";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+
+<form method="post">
+    <label>Oda Numarası</label>
+    <input type="text" asp-for="RoomNumber" class="form-control" />
+    <br />
+    <label>Oda Başlığı</label>
+    <input type="text" asp-for="RoomTitle" class="form-control" />
+    <br />
+    <label>Fiyat</label>
+    <input type="text" asp-for="RoomPrice" class="form-control" />
+    <br />
+    <label>Yatak Odası Sayısı</label>
+    <input type="text" asp-for="RoomBedCount" class="form-control" />
+    <br />
+    <label>Oda Kapak Fotoğrafı</label>
+    <input type="file" asp-for="RoomCoverImage" class="form-control" />
+    <br />
+    <label>Banyo Sayısı</label>
+    <input type="text" asp-for="RoomBathCount" class="form-control" />
+    <br />
+    <label>Açıklama</label>
+    <input type="text" asp-for="RoomDescription" class="form-control" />
+    <br />
+    <button class="btn btn-primary">Odayı Ekle</button>
+</form>

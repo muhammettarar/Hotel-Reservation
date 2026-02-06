@@ -1,0 +1,26 @@
+﻿@model List<ApiMovieViewModel>
+
+<a href="c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map">c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.css.map</a>
+<a href="c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map">c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map</a>
+<link href="c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css" rel="stylesheet" />
+<link href="c:\users\administrator\source\repos\lasthotelproject\hotelapi\wwwroot\lib\bootstrap\dist\css\bootstrap.css" rel="stylesheet" />
+@{
+    Layout = null;
+}
+<div class="alert alert-info row">
+    <p>FİLMLER</p>
+</div>
+<div class="container">
+    <table>
+        <tr>
+            <th>#</th>
+        </tr>
+        @foreach(var item in Model)
+        {
+            <tr>
+               <td>@item.rank</td>
+               <td><a href="#" class="btn btn-dark">Fragmanı Oynat</a></td>
+            </tr>
+        }
+    </table>
+</div>

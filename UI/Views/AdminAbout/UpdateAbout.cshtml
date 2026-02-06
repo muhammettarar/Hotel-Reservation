@@ -1,0 +1,19 @@
+﻿@model UpdateAboutDto
+@{
+    ViewData["Title"] = "UpdateAbout";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <input type="hidden" asp-for="AboutId" />
+    <label>Başlık 1</label>
+    <input type="text" asp-for="AboutTitle" class="form-control" />
+    <br />
+    <label>Başlık 2</label>
+    <input type="text" asp-for="AboutTitle2" class="form-control" />
+    <br />
+    <label>İçerik</label>
+    <input type="text" asp-for="Content" class="form-control" />
+    <br />
+    <button class="btn btn-success">Hakkımızdayı Güncelle</button>
+</form>

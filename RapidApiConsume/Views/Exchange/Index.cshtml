@@ -1,0 +1,41 @@
+﻿@model List<RapidApiConsume.Models.ExchangeViewModel.Exchange_Rates>
+
+@{
+    Layout = null;
+}
+<a href="~/lib/bootstrap/dist/css/bootstrap.css.map"></a>
+<a href="~/lib/bootstrap/dist/css/bootstrap.min.css.map"></a>
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <div class="alert alert-info text-lg-center">DÖVİZ KURLARI</div>
+    <table class="table table-active  text-lg-center">
+        <thead>
+            <tr>
+                <th>Döviz Kodu</th>
+                <th>Birim Fiyat</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @item.currency
+                    </td>
+                    <td>
+                        @item.exchange_rate_buy
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

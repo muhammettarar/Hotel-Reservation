@@ -1,0 +1,39 @@
+﻿@model List<ResultRoomDto>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
+}
+<a href="~/lib/bootstrap/dist/css/bootstrap.css.map"> </a>
+<a href="~/lib/bootstrap/dist/css/bootstrap.min.css.map"> </a>
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+<div class="table-responsive" style="background-color:dodgerblue">
+    <table class="table table-hover text-center">
+        <tr>
+            <th>#</th>
+            <th>Oda Numarası</th>
+            <th>Başlık</th>
+            <th>Sil</th>
+            <th>Güncelle</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            count++;
+            Random rstgl = new Random();
+            string[] renkler = { "table-primary", "table-success", "table-warning", "table-danger", "table-info" };
+            string tableRenk = renkler[rstgl.Next(renkler.Length)];
+
+            <tr>
+                <td>@count</td>
+                <td>@item.RoomNumber</td>
+                <td>@item.RoomTitle</td>
+                <td><a href="/AdminRoom/DeleteRoom/@item.RoomId" class="btn mb-1 btn-rounded btn-outline-danger">SİL</a></td>
+                <td><a href="/AdminRoom/UpdateRoom/@item.RoomId" class="btn mb-1 btn-rounded btn-outline-warning">GUNCELLE</a></td>
+            </tr>
+        }
+    </table>
+</div>
+<a href="/AdminRoom/AddRoom/" class="btn btn-outline-info"> Yeni Oda Girişi</a>

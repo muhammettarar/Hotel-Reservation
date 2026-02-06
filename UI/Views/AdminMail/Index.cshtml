@@ -1,0 +1,19 @@
+﻿@using UI.Models.Mail
+@model AdminMailViewModel
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <label>Alıcı Mail Address'i'</label>
+    <input type="email" class="form-control" asp-for="ReceiverMail" />
+    <br />
+    <label>Başlık</label>
+    <input type="text" class="form-control" asp-for="Subject" />
+    <br />
+    <label>İçeriği</label>
+    <textarea rows="6" cols="6" class="form-control" border:outset;" asp-for="Body"></textarea>
+    <br />
+    <button class="btn btn-success">Mail'i Gönder'</button>
+</form>

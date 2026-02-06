@@ -1,0 +1,36 @@
+﻿@model List<ResultServiceDto>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    string[] renkler = { "table-primary", "table-success", "table-warning", "table-danger", "table-info" };
+    Random rstgl = new Random();
+}
+<a href="~/lib/bootstrap/dist/css/bootstrap.css.map"> </a>
+<a href="~/lib/bootstrap/dist/css/bootstrap.min.css.map"> </a>
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+<div class="table-responsive">
+    <table class="table header-border table table-hover text-center">
+        <tr>
+            <th>#</th>
+            <th>Hizmet Başlığı</th>
+            <th>Hizmet Açıklaması</th>
+            <th>Sil</th>
+            <th>Güncelle</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            string tableRenk = renkler[rstgl.Next(renkler.Length)];
+            <tr class="@tableRenk">
+                <td>@item.ServiceId</td>
+                <td>@item.ServiceTitle</td>
+                <td>@item.ServiceDescription</td>
+                <td><a href="/Service/DeleteService/@item.ServiceId" class="btn mb-1 btn-rounded btn-outline-danger">SİL</a></td>
+                <td><a href="/Service/UpdateService/@item.ServiceId" class="btn mb-1 btn-rounded btn-outline-warning">GUNCELLE</a></td>
+            </tr>
+        }
+    </table>
+</div>
+<a href="/Service/AddService/" class="btn btn-primary"> HIZMET EKLE </a>

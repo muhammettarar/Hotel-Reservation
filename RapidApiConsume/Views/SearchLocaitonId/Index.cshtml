@@ -1,0 +1,41 @@
+﻿@model IEnumerable<RapidApiConsume.Models.BookingApiLocationSearchViewModel>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+    @using (Html.BeginForm("Index", "SearchLocationId", FormMethod.Post))
+    {
+        <label>ŞEHİR ADINI GİRİNİZ</label>
+        <input type="text" name="cityName" />
+
+        <button class="btn btn-primary">Şehir Search</button>
+    }
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Lokasyon</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.dest_id</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

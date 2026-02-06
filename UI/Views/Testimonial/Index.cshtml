@@ -1,0 +1,39 @@
+﻿@model List<TestimonialViewModel>
+
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+    string[] renkler = { "table-primary", "table-success", "table-warning", "table-danger", "table-info" };
+    Random rstgl = new Random();
+}
+<a href="~/lib/bootstrap/dist/css/bootstrap.css.map"> </a>
+<a href="~/lib/bootstrap/dist/css/bootstrap.min.css.map"> </a>
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+<div class="table-responsive">
+    <table class="table header-border table table-hover text-center">
+        <tr>
+            <th>#</th>
+            <th>Referans Görsel</th>
+            <th>Referans Ad</th>
+            <th>Referans Unvan</th>
+            <th>Sil</th>
+            <th>Güncelle</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            string tableRenk = renkler[rstgl.Next(renkler.Length)];
+            <tr class="@tableRenk">
+                <td>@item.TestimonialId</td>
+                <td>@item.TestimonialImage</td>
+                <td>@item.TestimonialName</td>
+                <td>@item.TestimonialTitle</td>
+                <td><a href="/Staff/DeleteStaff/@item.TestimonialId" class="btn mb-1 btn-rounded btn-outline-danger">SİL</a></td>
+                <td><a href="/Staff/UpdateStaff/@item.TestimonialId" class="btn mb-1 btn-rounded btn-outline-warning">GUNCELLE</a></td>
+            </tr>
+        }
+    </table>
+</div>
+<a href="/Testimonial/AddTestimonial/" class="btn btn-primary"> REFERANS EKLE </a>

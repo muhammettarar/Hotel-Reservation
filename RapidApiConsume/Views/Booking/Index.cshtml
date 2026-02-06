@@ -1,0 +1,46 @@
+﻿@model IList<RapidApiConsume.Models.BookingApiViewModel.Result>
+
+@{
+    Layout = null;
+    int count = 0;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <a href="~/lib/bootstrap/dist/css/bootstrap.css.map"></a>
+    <a href="~/lib/bootstrap/dist/css/bootstrap.min.css.map"></a>
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="alert alert-info text-center">OTELLER</div>
+    <table class="table table-active text-center">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>OTEL ADI</th>
+                <th>OTEL PUANI</th>
+                <th>OTEL DETAYLAR</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                count++;
+                <tr>
+                    <td>
+                        @count
+                    </td>
+                    <td>@item.name</td>
+                    <td>@item.reviewScore</td>
+                    <td><a href="#" class="btn btn-dark">Detaylar</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

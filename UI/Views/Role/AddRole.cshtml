@@ -1,0 +1,20 @@
+﻿@model EntityLayer.Concrete.AppRole
+
+@{
+    ViewData["Title"] = "AddRole";
+    Layout = "~/Views/AdminLayout/_AdminLayout.cshtml";
+}
+
+<h1>AddRole</h1>
+
+<h4>AppRole</h4>
+
+
+
+<form method="post">
+    <label>Rol Adı</label>
+    <input type="text" asp-for="Name" class="form-control" />
+    <br />
+
+    <button class="btn btn-primary">Rol Ekle</button>
+</form>
